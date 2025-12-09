@@ -1,3 +1,4 @@
+<html><head><meta charset="UTF-8"></head>
 <button onclick=buttonDownload() style='float:left'>Download</button>
 <form enctype="multipart/form-data"><input id="upload" type="file" accept="text/plain" style='float:left'></form>
 <button onclick=buttonSave() style='float:left'>Save</button>
@@ -322,7 +323,8 @@
            .then(v => { 
               localStorage.setItem("inftext_save_default", v);
               console.log("Saved "+v.length+" chars");
-              return v;});
+              return v;
+              });
       }
       load() {
         let stored = localStorage.getItem("inftext_save_default");
@@ -349,15 +351,20 @@
               this0.eval(0, 0, "dontsave");
             }
             this0.redraw();
+            return null;
           });
       }
   }
 
-  const inftext = new InfText(canvas);
+  let inftext = undefined;
   window.onload = function() { 
     let img = document.getElementById("codepage437");
-    if (img.complete) inftext.load();
-    else img.addEventListener("load", function(){inftext.load();}, false);
+    function dostart() {
+      inftext = new InfText(canvas);
+      inftext.load();
+    }
+    if (img.complete) dostart();
+    else img.addEventListener("load", dostart, false);
   };
 
   function buttonDownload() {
