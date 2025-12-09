@@ -354,8 +354,8 @@
   }
 
   const inftext = new InfText(canvas);
-  //window.onload = function() { inftext.load(); };
-  inftext.load();
+  window.onload = function() { inftext.load(); };
+  //inftext.load();
 
   function buttonDownload() {
     let text = inftext.serializeToText();
