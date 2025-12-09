@@ -354,8 +354,11 @@
   }
 
   const inftext = new InfText(canvas);
-  window.onload = function() { inftext.load(); };
-  //inftext.load();
+  window.onload = function() { 
+    let img = document.getElementById("codepage437");
+    if (img.complete) inftext.load();
+    else img.addEventListener("load", function(){inftext.load();}, false);
+  };
 
   function buttonDownload() {
     let text = inftext.serializeToText();
