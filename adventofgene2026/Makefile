@@ -1,3 +1,7 @@
+d7j:
+	java D7.java
+d7:
+	cc 7.c -o 7 && ./7
 d6:
 	cc 6.c -o 6 && ./6
 d5:
