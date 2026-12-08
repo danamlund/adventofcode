@@ -1,3 +1,5 @@
+d8:
+	cc 8.c -o 8 && ./8
 d7j:
 	java D7.java
 d7:
